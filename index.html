@@ -71,7 +71,7 @@ h1{font:400 clamp(2.4rem,12vw,3.4rem) 'Pinyon Script',cursive;margin-bottom:14px
 #disc.on{animation:spin 2.5s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 .player p{font-size:.7rem;margin-top:10px}
-#back{margin-top:26px;font-size:1.2rem}
+#back,#next{margin:26px 16px 0;font-size:1.2rem}
 </style>
 <main id="card" hidden>
   <div class="top">
@@ -91,6 +91,31 @@ h1{font:400 clamp(2.4rem,12vw,3.4rem) 'Pinyon Script',cursive;margin-bottom:14px
     </div></article>
   </div>
   <button id="back">← GO BACK</button>
+  <button id="next">NEXT →</button>
+</main>
+
+<style>
+#page{width:min(94vw,440px);padding:24px 0 28px;text-align:center;animation:rise .8s both}
+#page article{background:var(--cream);color:#3d1015;padding:10px;box-shadow:0 8px 20px #0007}
+#page article div{border:2px solid var(--wine);padding:30px 22px;font-size:1.1rem;line-height:1.75;text-align:left}
+#page h2{font:400 2.6rem/1.2 'Pinyon Script',cursive;text-align:center;margin-bottom:8px}
+#page p{margin-top:16px}
+#page .sign{text-align:right;font-style:italic}
+#page .sign strong{display:block;font:400 2.3rem 'Pinyon Script',cursive}
+#prev{margin-top:26px;font-size:1.2rem}
+</style>
+<main id="page" hidden>
+  <article><div>
+    <h2>A letter for you</h2>
+    <p>Merry Christmas!</p>
+    <p>I could have sent a quick message, but you deserve more than two words. So I made you this little card, with a few pictures, a little music and everything I wanted to say.</p>
+    <p>Thank you for being part of this year. For the talks, the laughs, and the small moments that may have seemed ordinary then but are nice to remember now.</p>
+    <p>I hope today brings you good food, warm company and many reasons to smile. If this year was hard on you in any way, I hope the next one is much kinder.</p>
+    <p>May 2027 bring you good health, peace of mind and the courage to chase what you dream about. You are worth every good thing that comes your way.</p>
+    <p>Keep smiling, and take care of yourself.</p>
+    <p class="sign">With love,<strong>Sahadat</strong></p>
+  </div></article>
+  <button id="prev">← GO BACK</button>
 </main>
 
 <script>
@@ -130,6 +155,8 @@ $('env').onclick = () => {
   setTimeout(() => { $('front').hidden = true; $('card').hidden = false; scrollTo(0, 0); }, 750);
 };
 $('back').onclick = () => { stop(); $('card').hidden = true; $('front').hidden = false; $('env').classList.remove('open'); };
+$('next').onclick = () => { $('card').hidden = true; $('page').hidden = false; scrollTo(0, 0); };
+$('prev').onclick = () => { $('page').hidden = true; $('card').hidden = false; scrollTo(0, 0); };
 </script>
 </body>
 </html>
