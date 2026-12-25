@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You've Got Christmas Mail</title>
+<meta name="claude:search" content="A digital Christmas card. Tap the sealed envelope to open a greeting with a photo strip and a vinyl record that plays Jingle Bells. Deep red and cream design.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Libre+Caslon+Text:ital@0;1&display=swap">
+<style>
+:root{--red:#4e0309;--wine:#7a0c1b;--cream:#f3f0e8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--red);color:var(--cream);font-family:'Libre Caslon Text',Georgia,serif;min-height:100vh;display:flex;justify-content:center;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#front{width:min(92vw,440px);align-self:center;text-align:center}
+h1{font:400 clamp(2.4rem,12vw,3.4rem) 'Pinyon Script',cursive;margin-bottom:14px}
+#env{display:block;width:100%;position:relative;animation:float 3s ease-in-out infinite}
+#env svg{display:block;width:100%}
+#flap{transform-origin:50% 0;transition:transform .7s}
+#env.open #flap{transform:scaleY(-.6)}
+#env.open{animation:none}
+.bow{position:absolute;width:30%;pointer-events:none}
+#env .bow{left:35%;top:46%}
+#front p{margin-top:18px;font-size:1.2rem;letter-spacing:.05em}
+@keyframes float{50%{transform:translateY(-8px)}}
+</style>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="bow" viewBox="0 0 120 130">
+    <path d="M55 30 30 112l13-6 9 14 16-84zM65 30l25 82-13-6-9 14-16-84z" fill="#6d0a18"/>
+    <path d="M60 30C40 2 4 4 8 26s34 20 52 6zM60 30C80 2 116 4 112 26s-34 20-52 6z" fill="#86101f"/>
+    <path d="M58 30C42 22 28 16 20 18M62 30c16-8 30-14 38-12" stroke="#5a0712" stroke-width="3" fill="none"/>
+    <rect x="50" y="21" width="20" height="19" rx="7" fill="#9a1628"/>
+  </symbol>
+</svg>
+<main id="front">
+  <h1>You've got mail…</h1>
+  <button id="env" aria-label="Open the envelope">
+    <svg viewBox="0 0 300 210">
+      <rect width="300" height="210" fill="#ebe7de"/>
+      <path d="M0 210 120 108M300 210 180 108" stroke="#d3cec2" stroke-width="2"/>
+      <path id="flap" d="M0 0H300L165 130Q150 142 135 130Z" fill="#f3f0e8" stroke="#d3cec2" stroke-width="2"/>
+    </svg>
+    <svg class="bow" viewBox="0 0 120 130"><use href="#bow"/></svg>
+  </button>
+  <p>CLICK TO OPEN</p>
+</main>
+
+<style>
+#card{width:min(96vw,440px);padding:20px 0 28px;text-align:center;animation:rise .8s both}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
+.top{display:grid;grid-template-columns:32% 1fr;grid-template-rows:auto auto;gap:14px;align-items:start}
+.strip{grid-row:1;background:#0d0b0b;padding:7px;display:grid;gap:7px;transform:rotate(-3deg);box-shadow:0 8px 20px #0007}
+.strip div{aspect-ratio:1;background:#b9b4ab;color:#333;display:grid;place-items:center;font-size:.8rem;overflow:hidden}
+.strip img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.title{position:relative;background:var(--wine);border:6px solid var(--cream);outline:1px solid var(--cream);padding:30px 6px 22px;margin-top:20px;box-shadow:0 8px 20px #0007}
+.title b{display:block;font:400 3.4rem/1 'Pinyon Script',cursive}
+.title span{display:block;font-size:clamp(1.3rem,7vw,1.9rem);letter-spacing:.06em}
+.title small{display:block;margin-top:12px;font-size:1rem}
+.title .bow{right:-16px;top:-30px;width:34%}
+.letter{grid-column:2;grid-row:2;background:var(--cream);color:#3d1015;padding:8px;box-shadow:0 8px 20px #0007}
+.letter div{border:2px solid var(--wine);padding:18px 10px;font-style:italic;line-height:1.55;font-size:.95rem}
+.letter em{display:block;margin-top:16px}
+.letter strong{display:block;font:400 2rem 'Pinyon Script',cursive}
+.player{grid-column:1;grid-row:2;align-self:center}
+#disc{display:block;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#111 0 3%,#eadfc4 4% 24%,transparent 25%),conic-gradient(#0000,#fff3,#0000 25%,#0000 50%,#fff3,#0000 75%),repeating-radial-gradient(circle,#111 0 2px,#242222 3px 4px);box-shadow:0 8px 18px #0008}
+#disc.on{animation:spin 2.5s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.player p{font-size:.7rem;margin-top:10px}
+#back{margin-top:26px;font-size:1.2rem}
+</style>
+<main id="card" hidden>
+  <div class="top">
+    <div class="strip" id="strip"></div>
+    <section class="title">
+      <svg class="bow" viewBox="0 0 120 130"><use href="#bow"/></svg>
+      <b>Merry</b><span>CHRISTMAS</span><small>2026</small>
+    </section>
+    <div class="player">
+      <button id="disc" aria-label="Play or stop music"></button>
+      <p>TAP VINYL TO PLAY</p>
+    </div>
+    <article class="letter"><div>
+      May your Christmas be full of warmth, laughter and the people you love. Here's to a new year of happy days and sweet memories.
+      <em>with love,</em>
+      <strong id="from">Sahadat</strong>
+    </div></article>
+  </div>
+  <button id="back">← GO BACK</button>
+</main>
+
+<script>
+// Put your photos here (file paths or data URIs)
+const photos = ['p1.jpg', 'p2.jpg', 'p3.jpg', 'p4.jpg'];
+const $ = id => document.getElementById(id);
+photos.forEach((src, i) => {
+  const box = document.createElement('div');
+  if (src) { const im = new Image(); im.src = src; im.alt = 'Photo ' + (i + 1); box.append(im); }
+  else box.textContent = 'Photo ' + (i + 1);
+  $('strip').append(box);
+});
+
+let ctx, timer;
+function stop() { clearTimeout(timer); ctx?.close(); ctx = null; $('disc').classList.remove('on'); }
+function play() {
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  // Jingle Bells (1857), [frequency, beats]
+  const C=523,D=587,E=659,F=698,G=784;
+  const song=[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2]];
+  let t = ctx.currentTime + .05;
+  for (const [f, b] of song) {
+    const o = ctx.createOscillator(), g = ctx.createGain(), d = b * .28;
+    o.type = 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(.25, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t + d);
+    t += d;
+  }
+  $('disc').classList.add('on');
+  timer = setTimeout(stop, (t - ctx.currentTime) * 1000);
+}
+$('disc').onclick = () => ctx ? stop() : play();
+$('env').onclick = () => {
+  $('env').classList.add('open');
+  setTimeout(() => { $('front').hidden = true; $('card').hidden = false; scrollTo(0, 0); }, 750);
+};
+$('back').onclick = () => { stop(); $('card').hidden = true; $('front').hidden = false; $('env').classList.remove('open'); };
+</script>
+</body>
+</html>
