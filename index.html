@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You've Got Christmas Mail</title>
-<meta name="claude:search" content="A digital Christmas card. Tap the sealed envelope to open a greeting with a photo strip and a vinyl record that plays Jingle Bells. Deep red and cream design.">
+<meta name="claude:search" content="A digital Christmas card. Tap the sealed envelope to open a greeting with a photo strip and a vinyl record that plays Jingle Bells, then a letter and a gift box that opens into a rose bouquet. Deep red and cream design.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Libre+Caslon+Text:ital@0;1&display=swap">
 <style>
 :root{--red:#4e0309;--wine:#7a0c1b;--cream:#f3f0e8}
@@ -102,7 +102,7 @@ h1{font:400 clamp(2.4rem,12vw,3.4rem) 'Pinyon Script',cursive;margin-bottom:14px
 #page p{margin-top:16px}
 #page .sign{text-align:right;font-style:italic}
 #page .sign strong{display:block;font:400 2.3rem 'Pinyon Script',cursive}
-#prev{margin-top:26px;font-size:1.2rem}
+#prev,#toFlowers{margin:26px 16px 0;font-size:1.2rem}
 </style>
 <main id="page" hidden>
   <article><div>
@@ -116,7 +116,21 @@ h1{font:400 clamp(2.4rem,12vw,3.4rem) 'Pinyon Script',cursive;margin-bottom:14px
     <p class="sign">With love,<strong>Sahadat</strong></p>
   </div></article>
   <button id="prev">← GO BACK</button>
+  <button id="toFlowers">NEXT →</button>
 </main>
+
+<style>
+#flowers{position:fixed;inset:0;background:#0b0306;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#flowers canvas{width:100%;max-width:440px;flex:1;min-height:0;object-fit:contain}
+#flowers div{padding:8px 0 18px;font-size:1.1rem}
+#flowers button{margin:0 16px}
+</style>
+<main id="flowers" hidden>
+  <canvas id="bouquet" width="440" height="640" role="img" aria-label="A Christmas gift opening and a bouquet of pink roses blooming out of it"></canvas>
+  <div><button id="toLetter">← GO BACK</button><button id="again">BLOOM AGAIN</button></div>
+</main>
+
+
 
 <script>
 // Put your photos here (file paths or data URIs)
@@ -157,6 +171,156 @@ $('env').onclick = () => {
 $('back').onclick = () => { stop(); $('card').hidden = true; $('front').hidden = false; $('env').classList.remove('open'); };
 $('next').onclick = () => { $('card').hidden = true; $('page').hidden = false; scrollTo(0, 0); };
 $('prev').onclick = () => { $('page').hidden = true; $('card').hidden = false; scrollTo(0, 0); };
+</script>
+<script>
+const cv = $('bouquet'), g = cv.getContext('2d');
+let groups = [], cur, raf, start;
+const rnd = (a = 1) => Math.random() * a;
+const clamp = v => Math.max(0, Math.min(1, v));
+const ease = v => 1 - Math.pow(1 - clamp(v), 3);
+// each group is one layer that animates as a whole
+function group(o) { cur = {delay: 0, dur: 1.8, from: .3, spin: 0, ox: 220, oy: 320, dots: [], ...o}; groups.push(cur); }
+function dot(x, y, c, delay, ox, oy, size = 2.2) { cur.dots.push({x, y, c, size}); }
+function line(a, b, n, spread, col, delay) {
+  for (let i = 0; i < n; i++) {
+    const t = i / n;
+    dot(a[0] + (b[0]-a[0])*t + rnd(spread) - spread/2, a[1] + (b[1]-a[1])*t + rnd(spread) - spread/2, col(), delay + t*.6, a[0], a[1]);
+  }
+}
+const silver = () => `hsl(320 8% ${48 + rnd(40)}%)`;
+const green = () => `hsl(150 ${35 + rnd(20)}% ${22 + rnd(22)}%)`;
+// stems
+group({wipe: true, delay: 0, dur: 1.8});
+for (let i = 0; i < 15; i++) line([205 + i*2, 470], [90 + i*19 + rnd(10), 225 + rnd(50)], 130, 5, green, 0);
+// leaf clusters and baby's breath
+const sprays = [0, 1, 2, 3].map(k => { group({delay: .7 + k*.25, from: .7, ox: 220, oy: 300}); return cur; });
+for (let i = 0; i < 46; i++) {
+  cur = sprays[i % 4];
+  const a = rnd(7), r = 85 + rnd(75), x = 220 + Math.cos(a)*r, y = 210 + Math.sin(a)*r*.8, leaf = i % 2;
+  for (let j = 0; j < 45; j++) {
+    const q = rnd(7), d = Math.sqrt(rnd()) * (leaf ? 13 : 20);
+    dot(x + Math.cos(q)*d, y + Math.sin(q)*d, leaf ? green() : silver(), .5 + rnd(.8), x, y, leaf ? 2.4 : 1.6);
+  }
+}
+// wrap paper, tie and bow
+group({wipe: true, delay: .4, dur: 1.8});
+for (const side of [-1, 1]) for (let i = 0; i < 9; i++) line([220 + side*i*2, 465], [220 + side*(155 - i*12), 265 + i*14], 110, 6, silver, .2);
+for (let i = -5; i <= 5; i++) line([220 + i*3, 465], [220 + i*10, 590 - Math.abs(i)*3], 70, 6, silver, .2);
+group({delay: 1.5, dur: 1.4, ox: 220, oy: 462});
+for (const side of [-1, 1]) {
+  for (let i = 0; i < 650; i++) {
+    const a = rnd(Math.PI*2), w = .7 + rnd(.3);
+    dot(220 + side*(48 + Math.cos(a)*46*w), 455 + Math.sin(a)*23*w + Math.cos(a)*side*4, silver(), 1 + rnd(.4), 220, 462);
+  }
+  line([220, 465], [220 + side*55, 598], 260, 14, silver, 1.2);
+}
+// roses: outer rings first so the centre sits on top
+function rose(cx, cy, R, delay) {
+  for (let k = 0; k < 7; k++) {
+    group({delay: delay + k*.18, dur: 2.2, from: .15, spin: 1.1 - k*.05, ox: cx, oy: cy});
+    const r = R * (1 - k*.125), n = k < 4 ? 6 : 4, lift = k * R * .075;
+    for (let p = 0; p < n; p++) {
+      const mid = p/n * Math.PI*2 + k*.9;
+      for (let i = 0; i < 210 * r/R + 30; i++) {
+        const u = rnd(2) - 1, edge = Math.sqrt(rnd()), a = mid + u * Math.PI/n * 1.25;
+        const d = r * edge * (1 - .18*u*u);
+        const light = 22 + edge*edge*42 + k*1.2 - (p % 2)*5 + (edge > .9 ? 14 : 0);
+        dot(cx + Math.cos(a)*d, cy + Math.sin(a)*d*.62 - lift - edge*edge*r*.12,
+            `hsl(${332 + rnd(8)} 85% ${light}%)`, delay + k*.22 + rnd(.2), cx, cy);
+      }
+    }
+  }
+}
+rose(148, 140, 66, 1.4);
+rose(308, 158, 46, 1.7);
+rose(225, 228, 108, 2);
+const petals = Array.from({length: 24}, () => ({x: rnd(440), y: rnd(640), s: 3 + rnd(5), v: 14 + rnd(24), a: rnd(7)}));
+
+// paint each part once, then animate the pictures: smooth even on small phones
+const K = 2;
+function layer(draw) {
+  const c = document.createElement('canvas'); c.width = 440*K; c.height = 640*K;
+  const x = c.getContext('2d'); x.scale(K, K); draw(x); return c;
+}
+const paint = list => layer(x => { for (const d of list) { x.fillStyle = d.c; x.fillRect(d.x, d.y, d.size, d.size); } });
+const parts = groups.flatMap(l => l.dots.map(d => ({...d, ox: l.ox, oy: l.oy})));
+const roseAt = [[148,140],[308,158],[225,228]];
+const body = paint(parts.filter(d => !roseAt.some(r => d.ox === r[0] && d.oy === r[1])));
+const roses = roseAt.map(([x, y]) => ({x, y, img: paint(parts.filter(d => d.ox === x && d.oy === y))}));
+cv.width = 440*K; cv.height = 640*K; g.scale(K, K);
+
+const smooth = v => { v = clamp(v); return v*v*v*(v*(v*6 - 15) + 10); };
+const back = v => { v = clamp(v) - 1; return 1 + v*v*(2.4*v + 1.4); };
+
+function box(t) {
+  g.fillStyle = '#9d1426'; g.fillRect(105, 480, 230, 130);
+  g.fillStyle = '#7d0d1c'; g.fillRect(105, 480, 230, 14);
+  g.fillStyle = '#e8c56b'; g.fillRect(204, 480, 32, 130);
+  const u = smooth((t - .9) / 1.1), shake = t < .9 ? Math.sin(t*28) * .03 * t : 0;
+  g.save();
+  g.globalAlpha = 1 - smooth((t - 1.5) / .6);
+  g.translate(220 + u*170, 468 - Math.sin(u*Math.PI)*170 + u*40);
+  g.rotate(shake + u*1.2);
+  g.fillStyle = '#b81a30'; g.fillRect(-126, -14, 252, 32);
+  g.fillStyle = '#e8c56b'; g.fillRect(-16, -14, 32, 32);
+  g.strokeStyle = '#e8c56b'; g.lineWidth = 11; g.lineCap = 'round';
+  for (const side of [-1, 1]) {
+    g.beginPath(); g.moveTo(0, -16);
+    g.bezierCurveTo(side*30, -66, side*82, -36, 0, -16); g.stroke();
+  }
+  g.restore();
+}
+
+function frame(now) {
+  const t = Math.max(0, (now - start) / 1000);
+  g.clearRect(0, 0, 440, 640);
+  for (const q of petals) {
+    g.fillStyle = 'rgba(214,40,112,' + .6*smooth((t - 1.5) / 2) + ')';
+    g.beginPath();
+    g.ellipse(q.x + Math.sin(t*.8 + q.a)*18, (q.y + t*q.v) % 660 - 10, q.s, q.s*.6, q.a + t*.7, 0, 7);
+    g.fill();
+  }
+  const rise = smooth((t - 1.2) / 2.4);
+  if (rise) {
+    g.save();
+    g.beginPath(); g.rect(0, 0, 440, 606); g.clip();
+    g.translate(220, 500 - rise*90);
+    g.rotate(Math.sin(t*1.1) * .012 * rise);
+    g.scale(.15 + .65*rise, .15 + .65*rise);
+    g.translate(-220, -462);
+    g.drawImage(body, 0, 0, 440, 640);
+    roses.forEach((r, i) => {
+      const o = (t - 2.2 - i*.35) / 2.2, e = back(o);
+      g.save();
+      g.globalAlpha = smooth(o*2);
+      g.translate(r.x, r.y); g.rotate((1 - smooth(o))*-1.4); g.scale(.25 + .75*e, .25 + .75*e);
+      g.drawImage(r.img, -r.x, -r.y, 440, 640);
+      g.restore();
+    });
+    g.restore();
+  }
+  box(t);
+  const tag = smooth((t - 4.6) / 1);
+  if (tag) {
+    g.save(); g.globalAlpha = tag;
+    g.strokeStyle = '#ddd'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(222, 414); g.lineTo(304, 448); g.stroke();
+    g.translate(304, 448); g.rotate(.28 + Math.sin(t*2)*.05);
+    g.fillStyle = '#2a0d18'; g.fillRect(-6, -16, 96, 32); g.strokeRect(-6, -16, 96, 32);
+    g.fillStyle = '#fff'; g.font = '16px monospace'; g.fillText('for you', 10, 5);
+    g.restore();
+  }
+  raf = requestAnimationFrame(frame);
+}
+function bloom() {
+  cancelAnimationFrame(raf);
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  start = performance.now() - (still ? 9000 : 0);
+  raf = requestAnimationFrame(frame);
+}
+$('toFlowers').onclick = () => { $('page').hidden = true; $('flowers').hidden = false; scrollTo(0, 0); bloom(); };
+$('toLetter').onclick = () => { cancelAnimationFrame(raf); $('flowers').hidden = true; $('page').hidden = false; };
+$('again').onclick = bloom;
 </script>
 </body>
 </html>
